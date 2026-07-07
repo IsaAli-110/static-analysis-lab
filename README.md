@@ -1,51 +1,105 @@
 # 🔍 Static Analysis Lab
 
-Repository ini berisi hasil **analisis statis (Static Analysis)** terhadap dua file **Portable Executable (PE)** Windows tanpa mengeksekusi file tersebut. Analisis dilakukan untuk memahami struktur executable, compiler, linker, installer framework, serta karakteristik file menggunakan tools reverse engineering.
+> Static analysis of Windows Portable Executable (PE) files without executing the binaries.
+
+![Status](https://img.shields.io/badge/Status-Completed-success)
+![Platform](https://img.shields.io/badge/Platform-Windows-blue)
+![Format](https://img.shields.io/badge/Format-PE32-orange)
+![Analysis](https://img.shields.io/badge/Analysis-Static-red)
+
+---
+
+## 📖 Overview
+
+This repository contains the results of a **static analysis** conducted on two Windows Portable Executable (PE) files. The objective is to inspect executable metadata, compiler information, installer framework, digital signatures, and other binary characteristics **without executing the files**.
+
+---
 
 ## 🎯 Objectives
 
-- Memahami struktur Portable Executable (PE).
-- Mengidentifikasi compiler dan linker yang digunakan.
-- Menganalisis metadata executable.
-- Mengidentifikasi installer framework dan digital signature.
-- Mendokumentasikan hasil analisis statis.
+- Understand the structure of Windows Portable Executable (PE) files.
+- Identify compiler and linker information.
+- Analyze installer frameworks.
+- Examine executable metadata.
+- Document the static analysis process and findings.
+
+---
 
 ## 📦 Analyzed Binaries
 
-| No | Binary | Type | Status |
-|----|--------|------|--------|
-| 1 | System Informer Setup | Windows Installer | ✅ |
-| 2 | HxD Portable Setup | Windows Installer | ✅ |
+| No | Binary | Description |
+|:--:|--------|-------------|
+| 1 | **System Informer Setup** | Windows system monitoring utility installer |
+| 2 | **HxD Portable Setup** | Portable Hex Editor installer |
 
-## 🛠 Tools
+---
+
+## 🛠 Tools Used
 
 - Detect It Easy (DIE)
 - PEStudio *(optional)*
 - Strings *(optional)*
-- VirusTotal *(hash lookup, optional)*
+- VirusTotal *(Hash Lookup)*
 
-## 📂 Repository Structure
+---
+
+## 📁 Repository Structure
 
 ```text
-static-analysis-lab/
+static-analysis-lab
 │
 ├── README.md
-├── docs/
-├── 1-systeminformer-static-analysis/
-└── 2-hxd-static-analysis/
+├── docs
+│   └── tools.md
+│
+├── 1-systeminformer-static-analysis
+│   ├── README.md
+│   ├── report.md
+│   ├── binaries
+│   └── screenshots
+│
+└── 2-hxd-static-analysis
+    ├── README.md
+    ├── report.md
+    ├── binaries
+    └── screenshots
 ```
 
-## 📋 Analysis Summary
+---
+
+## 📊 Analysis Summary
 
 | Binary | Compiler | Linker | Format |
 |---------|----------|--------|--------|
 | System Informer Setup | Microsoft Visual C++ | Microsoft Linker | PE32 |
 | HxD Portable Setup | Embarcadero Delphi | Turbo Linker | PE32 |
 
-## 📖 Notes
+---
 
-Analisis dilakukan **secara statis**, sehingga file tidak pernah dijalankan selama proses analisis. Informasi diperoleh dari metadata Portable Executable (PE), compiler, linker, installer framework, dan karakteristik binary lainnya.
+## 📌 Analysis Method
+
+The analysis includes:
+
+- Portable Executable (PE) identification
+- Compiler and linker detection
+- Installer framework identification
+- Digital signature inspection
+- Resource analysis
+- Overlay detection
+- Binary metadata inspection
+
+> **Note:** No binary was executed during this analysis.
+
+---
+
+## 📚 References
+
+- Microsoft Portable Executable (PE) Format
+- Detect It Easy (DIE)
+- PEStudio Documentation
+
+---
 
 ## 👨‍💻 Author
 
-Isa Ali
+**Isa Ali**
