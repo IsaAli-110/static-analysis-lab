@@ -1,10 +1,10 @@
 # Laporan Analisis Statis — System Informer Setup
 
-## 1. Pendahuluan
+# 1. Pendahuluan
 
 Static Analysis merupakan teknik analisis terhadap suatu file executable tanpa menjalankan program tersebut. Teknik ini digunakan untuk memperoleh informasi mengenai struktur Portable Executable (PE), compiler, linker, metadata, resource, digital signature, serta karakteristik lain yang terdapat di dalam file.
 
-Pada praktikum ini dilakukan analisis terhadap executable **systeminformer-3.2.25011-release-setup.exe** menggunakan dua tools analisis statis, yaitu **Detect It Easy (DIE)** dan **PEStudio**. Penggunaan dua tools ini bertujuan agar informasi yang diperoleh dapat saling melengkapi dan meningkatkan akurasi hasil analisis.
+Pada praktikum ini dilakukan analisis terhadap executable **systeminformer-3.2.25011-release-setup.exe** menggunakan dua tools analisis statis, yaitu **Detect It Easy (DIE)** dan **PEStudio**. Penggunaan kedua tools tersebut bertujuan untuk memperoleh informasi yang lebih lengkap mengenai struktur internal executable.
 
 ---
 
@@ -21,6 +21,8 @@ Tujuan dari analisis statis ini adalah:
 - Mengidentifikasi overlay.
 - Menganalisis nilai entropy.
 - Mengidentifikasi metadata file.
+- Menganalisis struktur section.
+- Mengidentifikasi library dan imported functions.
 - Mendokumentasikan seluruh hasil analisis.
 
 ---
@@ -31,21 +33,18 @@ Tujuan dari analisis statis ini adalah:
 |----------|------------|
 | Sistem Operasi | Windows 11 |
 | Metode | Static Analysis |
-| Tools Utama | Detect It Easy (DIE), PEStudio |
+| Tools | Detect It Easy (DIE), PEStudio |
 | Target File | systeminformer-3.2.25011-release-setup.exe |
 
 ---
 
 # 4. Informasi Binary
 
-## Hasil Detect It Easy (DIE)
-
-
-## Screenshot Detect It Easy (DIE)
-
 ## Hasil Analisis Detect It Easy (DIE)
 
-![Detect It Easy](screenshots/die-overview.png) 
+Berikut merupakan hasil identifikasi executable menggunakan Detect It Easy (DIE).
+
+![Detect It Easy](screenshots/die-overview.png)
 
 | Informasi | Hasil |
 |-----------|-------|
@@ -63,7 +62,11 @@ Tujuan dari analisis statis ini adalah:
 
 ---
 
-## Hasil PEStudio
+## Hasil Analisis PEStudio
+
+Berikut merupakan informasi metadata executable berdasarkan hasil analisis menggunakan PEStudio.
+
+![PEStudio Overview](screenshots/pestudio-overview.png)
 
 | Informasi | Hasil |
 |-----------|-------|
@@ -80,17 +83,19 @@ Tujuan dari analisis statis ini adalah:
 
 # 5. Analisis Compiler
 
-Detect It Easy mengidentifikasi bahwa executable dikompilasi menggunakan **Microsoft Visual C/C++ versi 19.41**. Versi compiler ini merupakan bagian dari toolchain **Microsoft Visual Studio 2022**.
+Detect It Easy mengidentifikasi bahwa executable dikompilasi menggunakan **Microsoft Visual C/C++ versi 19.41**. Compiler tersebut merupakan bagian dari toolchain **Microsoft Visual Studio 2022**.
 
-Informasi tersebut menunjukkan bahwa aplikasi dibangun menggunakan lingkungan pengembangan modern yang umum digunakan untuk pengembangan aplikasi Windows.
+Hal ini menunjukkan bahwa executable dibangun menggunakan lingkungan pengembangan modern yang umum digunakan untuk pengembangan aplikasi Windows.
 
 ---
 
 # 6. Analisis Linker
 
-Executable menggunakan **Microsoft Linker** yang merupakan linker bawaan Visual Studio.
+Executable menggunakan **Microsoft Linker**.
 
-DIE mengidentifikasi versi **14.41**, sedangkan PEStudio membaca signature linker **14.42**. Perbedaan kecil ini dapat terjadi karena metode identifikasi yang digunakan oleh masing-masing tools. Keduanya tetap menunjukkan bahwa executable berasal dari toolchain Microsoft Visual Studio.
+Detect It Easy mengidentifikasi linker versi **14.41**, sedangkan PEStudio membaca **Microsoft Linker 14.42**. Perbedaan kecil tersebut dapat terjadi karena metode identifikasi yang digunakan oleh masing-masing tools.
+
+Kedua hasil tersebut tetap menunjukkan bahwa executable berasal dari toolchain Microsoft Visual Studio.
 
 ---
 
@@ -98,7 +103,7 @@ DIE mengidentifikasi versi **14.41**, sedangkan PEStudio membaca signature linke
 
 Detect It Easy mengidentifikasi bahasa pemrograman yang digunakan adalah **C**.
 
-Bahasa C merupakan bahasa yang banyak digunakan untuk pengembangan aplikasi sistem karena memiliki performa tinggi serta akses langsung terhadap Windows API.
+Bahasa C merupakan bahasa yang banyak digunakan untuk pengembangan aplikasi sistem karena memiliki performa tinggi dan mampu berinteraksi langsung dengan Windows API.
 
 ---
 
@@ -114,19 +119,17 @@ Keberadaan Digital Signature menunjukkan bahwa executable telah ditandatangani s
 
 Detect It Easy mengidentifikasi adanya resource bertipe **ZIP (Store)**.
 
-Hal tersebut menunjukkan bahwa installer menyimpan file instalasi dalam bentuk terkompresi sehingga ukuran executable menjadi lebih efisien.
-
-Karakteristik seperti ini umum ditemukan pada installer aplikasi Windows.
+Resource tersebut menunjukkan bahwa installer menyimpan file instalasi dalam bentuk terkompresi. Karakteristik seperti ini umum ditemukan pada installer aplikasi Windows.
 
 ---
 
 # 10. Analisis Overlay
 
-DIE mendeteksi adanya **Binary (Store)** pada bagian overlay.
+Detect It Easy mendeteksi adanya **Binary (Store)** pada bagian overlay.
 
 Overlay merupakan data tambahan yang berada setelah struktur Portable Executable. Pada installer Windows kondisi ini merupakan hal yang normal karena biasanya digunakan untuk menyimpan data instalasi.
 
-Tidak ditemukan indikasi bahwa overlay digunakan sebagai teknik penyembunyian kode berbahaya.
+Berdasarkan hasil analisis, tidak ditemukan indikasi bahwa overlay digunakan sebagai teknik penyembunyian kode berbahaya.
 
 ---
 
@@ -138,22 +141,15 @@ Detect It Easy memberikan heuristic:
 
 Sedangkan PEStudio menunjukkan nilai entropy file sebesar **7.991**.
 
-Nilai entropy yang tinggi menunjukkan bahwa sebagian data di dalam executable telah dikompresi. Pada installer aplikasi kondisi tersebut merupakan karakteristik yang umum karena file instalasi biasanya dikemas dalam bentuk terkompresi.
-
-Oleh karena itu, temuan ini tidak dapat langsung dianggap sebagai indikator malware.
+Nilai entropy yang tinggi menunjukkan bahwa sebagian data di dalam executable telah dikompresi. Pada installer aplikasi Windows kondisi tersebut merupakan karakteristik yang umum sehingga tidak dapat langsung dianggap sebagai indikator malware.
 
 ---
 
 # 12. Analisis Metadata
 
-## Screenshot PEStudio
-
-## Screenshot PEStudio
-
-Berikut merupakan hasil analisis metadata menggunakan PEStudio.
+PEStudio memberikan metadata tambahan mengenai executable.
 
 ![PEStudio Overview](screenshots/pestudio-overview.png)
-PEStudio memberikan beberapa metadata tambahan sebagai berikut.
 
 | Metadata | Nilai |
 |----------|-------|
@@ -161,67 +157,105 @@ PEStudio memberikan beberapa metadata tambahan sebagai berikut.
 | Manifest | SystemInformerSetup |
 | Debug File | CustomSetupTool.pdb |
 
-Keberadaan metadata tersebut memberikan informasi mengenai proses pembangunan aplikasi dan mempermudah proses identifikasi executable.
+Metadata tersebut memberikan informasi tambahan mengenai proses pembangunan executable serta mempermudah proses identifikasi file.
 
 ---
 
-# 13. Analisis Struktur Executable
+# 13. Analisis Sections
 
-Berdasarkan hasil analisis menggunakan PEStudio diperoleh informasi bahwa executable memiliki:
+PEStudio menampilkan beberapa section utama yang terdapat pada executable.
 
-- DOS Header
-- Rich Header
-- File Header
-- Optional Header
-- Directories
-- Libraries
-- Imports
-- Resources
-- Certificate
+![PEStudio Sections](screenshots/pestudio-sections.png)
 
-Seluruh komponen tersebut merupakan bagian standar dari struktur Portable Executable (PE) pada sistem operasi Windows.
+| Section | Fungsi |
+|----------|--------|
+| `.text` | Menyimpan kode program yang dapat dieksekusi. |
+| `.rdata` | Menyimpan data yang bersifat read-only seperti string dan konstanta. |
+| `.data` | Menyimpan data global yang dapat berubah selama program berjalan. |
+| `.didat` | Menyimpan Import Address Table (IAT). |
+| `.fptable` | Menyimpan informasi floating-point exception handling. |
 
----
+Section **.text** merupakan section utama yang berisi kode program.
 
-# 14. Screenshot Hasil Analisis
+Nilai entropy pada section **.text** dan **.rdata** berada pada kisaran **6,5**, yang masih merupakan karakteristik normal untuk executable Windows modern.
 
-## Detect It Easy (DIE)
-
-![Detect It Easy](screenshots/die-overview.png)
+Berdasarkan struktur section yang diamati, tidak ditemukan section dengan nama yang tidak umum maupun indikasi penggunaan packer tertentu.
 
 ---
 
-## PEStudio
+# 14. Analisis Libraries
 
-![PEStudio](screenshots/pestudio-overview.png)
+PEStudio menunjukkan bahwa executable mengimpor **9 Dynamic Link Library (DLL)** dengan total sekitar **198 imported functions**.
+
+![PEStudio Libraries](screenshots/pestudio-libraries.png)
+
+| Library | Jumlah Import | Fungsi |
+|----------|--------------:|--------|
+| ntdll.dll | 71 | Native Windows API |
+| KERNEL32.dll | 82 | Fungsi dasar sistem operasi Windows |
+| user32.dll | 27 | Antarmuka pengguna (GUI) |
+| advapi32.dll | 6 | Registry dan keamanan Windows |
+| ole32.dll | 6 | OLE dan COM |
+| comctl32.dll | 2 | Common Controls |
+| comdlg32.dll | 2 | Common Dialog |
+| gdi32.dll | 1 | Graphics Device Interface |
+| shell32.dll | 1 | Windows Shell |
+
+Library yang digunakan merupakan library standar Windows dan umum ditemukan pada aplikasi desktop maupun installer.
+
+Tidak ditemukan penggunaan library yang tidak umum berdasarkan hasil identifikasi PEStudio.
 
 ---
 
-# 15. Ringkasan Hasil
+# 15. Analisis Imports
+
+Imports merupakan daftar fungsi Windows API yang digunakan oleh executable.
+
+![PEStudio Imports](screenshots/pestudio-imports.png)
+
+Beberapa imported functions yang berhasil diidentifikasi antara lain:
+
+| Fungsi | Library | Kegunaan |
+|---------|---------|----------|
+| NtCreateFile | ntdll.dll | Membuat atau membuka file |
+| NtQueryDirectoryFile | ntdll.dll | Membaca isi direktori |
+| NtCreateKey | ntdll.dll | Membuat registry key |
+| NtSetValueKey | ntdll.dll | Menulis registry |
+| NtQueryInformationToken | ntdll.dll | Mengambil informasi token keamanan |
+| NtOpenProcess | ntdll.dll | Membuka handle suatu proses |
+
+Imported functions tersebut merupakan bagian dari Windows Native API yang umum digunakan oleh installer maupun aplikasi Windows.
+
+Berdasarkan hasil analisis, tidak ditemukan imported function yang secara langsung mengindikasikan aktivitas mencurigakan.
+
+---
+
+# 16. Ringkasan Hasil
 
 | Komponen | Hasil |
 |-----------|--------|
 | Format Executable | PE32 |
-| Platform | Windows |
-| Arsitektur | 32-bit GUI |
 | Compiler | Microsoft Visual C/C++ 19.41 |
-| Linker | Microsoft Linker |
+| Linker | Microsoft Linker 14.41 |
 | IDE | Microsoft Visual Studio 2022 |
 | Bahasa | C |
 | Digital Signature | Windows Authenticode 2.0 |
 | Resource | ZIP |
 | Overlay | Binary (Store) |
-| Entropy | Tinggi (7.991) |
-| Hash SHA-256 | 7612D5E44A5A392AB9F0D1B5B8A79BDA3CDBE19848E8EE9EC23909AAF3DAAD45 |
+| Entropy | Tinggi (Compressed Resource) |
+| Libraries | 9 DLL |
+| Imported Functions | 198 |
 
 ---
 
-# 16. Kesimpulan
+# 17. Kesimpulan
 
-Berdasarkan hasil analisis statis menggunakan Detect It Easy (DIE) dan PEStudio, file **systeminformer-3.2.25011-release-setup.exe** merupakan installer Windows dengan format **Portable Executable (PE32)** yang dikembangkan menggunakan **Microsoft Visual Studio 2022**.
+Berdasarkan hasil analisis statis menggunakan **Detect It Easy (DIE)** dan **PEStudio**, file **systeminformer-3.2.25011-release-setup.exe** merupakan installer Windows dengan format **Portable Executable (PE32)** yang dikembangkan menggunakan **Microsoft Visual Studio 2022**.
 
-Executable menggunakan **Microsoft Visual C/C++** sebagai compiler dan **Microsoft Linker** sebagai linker. Selain itu ditemukan **Digital Signature Authenticode**, resource bertipe **ZIP**, serta **overlay** yang merupakan karakteristik umum pada installer Windows.
+Executable dikompilasi menggunakan **Microsoft Visual C/C++** dan menggunakan **Microsoft Linker** sebagai linker. Selain itu ditemukan **Digital Signature Authenticode**, resource bertipe **ZIP**, serta overlay yang merupakan karakteristik umum pada installer Windows.
 
-Nilai entropy yang tinggi menunjukkan adanya data yang dikompresi, namun hal tersebut masih sesuai dengan karakteristik installer dan bukan merupakan bukti adanya malware. Berdasarkan hasil analisis statis yang dilakukan, tidak ditemukan indikasi kuat yang menunjukkan bahwa executable memiliki struktur yang mencurigakan.
+Hasil analisis juga menunjukkan bahwa executable menggunakan library standar Windows dengan sekitar **198 imported functions** yang berkaitan dengan manajemen file, registry, proses, memori, serta antarmuka pengguna.
 
-Perlu diperhatikan bahwa static analysis hanya memberikan informasi mengenai struktur dan metadata file. Untuk mengetahui perilaku executable saat dijalankan diperlukan tahapan **Dynamic Analysis** sebagai pelengkap proses analisis.
+Nilai entropy yang tinggi menunjukkan adanya data yang dikompresi, namun karakteristik tersebut masih sesuai dengan executable installer dan bukan merupakan bukti adanya malware.
+
+Perlu diperhatikan bahwa static analysis hanya memberikan informasi mengenai struktur internal executable dan metadata yang tersedia tanpa menjalankan program. Untuk mengetahui perilaku executable saat dieksekusi diperlukan tahapan **Dynamic Analysis** sebagai pelengkap proses analisis.
